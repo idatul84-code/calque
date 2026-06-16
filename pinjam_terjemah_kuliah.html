@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pinjam Terjemah (Calque) — HBT 301</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:     #1a1a2e;
+    --paper:   #f7f4ee;
+    --accent:  #7b2d8b;
+    --accent2: #c0392b;
+    --mid:     #4a4a6a;
+    --rule:    #d4cfc5;
+    --ok:      #1e6b3e;
+    --ok-bg:   #eaf4ef;
+    --warn:    #7b2d00;
+    --warn-bg: #fdf0e8;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+
+
+  /* SLIDES */
+  .slide {
+    min-height: 100vh;
+    padding: 64px 48px;
+    display: flex; flex-direction: column; justify-content: center;
+    border-bottom: 1px solid var(--rule);
+    max-width: 900px; margin: 0 auto;
+  }
+
+  /* TYPOGRAPHY */
+  .eyebrow {
+    font-size: 14px; font-weight: 700; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 14px;
+  }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 6vw, 4.2rem);
+    font-weight: 900; line-height: 1.1;
+    color: var(--ink); margin-bottom: 20px;
+  }
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 700; line-height: 1.2;
+    color: var(--ink); margin-bottom: 24px;
+  }
+  h3 {
+    font-size: 16px; font-weight: 700;
+    letter-spacing: .08em; text-transform: uppercase;
+    color: var(--mid); margin-bottom: 12px;
+  }
+  p { font-size: 20px; color: var(--mid); margin-bottom: 14px; }
+  .lead { font-size: 22px; color: var(--ink); font-weight: 500; margin-bottom: 20px; }
+
+  /* RULE DIVIDER */
+  .rule { border: none; border-top: 1px solid var(--rule); margin: 28px 0; }
+
+  /* QUOTE BLOCK — signature element */
+  .paradox {
+    border-left: 4px solid var(--accent);
+    padding: 20px 28px;
+    background: #f0eaf4;
+    border-radius: 0 8px 8px 0;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    font-style: italic;
+    color: var(--accent);
+    margin: 24px 0;
+  }
+  .paradox cite {
+    display: block; margin-top: 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px; font-style: normal;
+    font-weight: 600; color: var(--mid);
+    letter-spacing: .05em;
+  }
+
+  /* DEFINITION CARDS */
+  .def-grid { display: grid; gap: 16px; margin: 20px 0; }
+  .def-card {
+    background: #fff; border: 1px solid var(--rule);
+    border-radius: 10px; padding: 20px 24px;
+  }
+  .def-card .who {
+    font-size: 14px; font-weight: 700;
+    letter-spacing: .08em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 8px;
+  }
+  .def-card p { font-size: 18px; color: var(--ink); margin: 0; }
+
+  /* COMPARE TABLE */
+  .compare {
+    width: 100%; border-collapse: collapse; margin: 20px 0;
+    font-size: 18px;
+  }
+  .compare th {
+    background: var(--ink); color: #fff;
+    padding: 14px 18px; text-align: left;
+    font-size: 14px; font-weight: 700;
+    letter-spacing: .08em; text-transform: uppercase;
+  }
+  .compare th:first-child { border-radius: 8px 0 0 0; }
+  .compare th:last-child { border-radius: 0 8px 0 0; }
+  .compare td {
+    padding: 13px 18px; border-bottom: 1px solid var(--rule);
+    vertical-align: top; color: var(--mid);
+  }
+  .compare tr:last-child td { border-bottom: none; }
+  .compare tr:nth-child(even) td { background: #faf9f6; }
+  .compare td strong { color: var(--ink); }
+
+  /* JENIS CALQUE */
+  .jenis-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 20px 0; }
+  .jenis-card {
+    border-radius: 10px; padding: 24px;
+    border: 1px solid var(--rule);
+  }
+  .jenis-card.leksikal { background: #eaf0fb; border-color: #b0c8f0; }
+  .jenis-card.struktural { background: #f0eaf4; border-color: #c8a8dc; }
+  .jenis-card .tag {
+    font-size: 11px; font-weight: 700;
+    letter-spacing: .1em; text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .jenis-card.leksikal .tag { color: #1a4a8a; }
+  .jenis-card.struktural .tag { color: var(--accent); }
+  .jenis-card h4 { font-size: 20px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+  .jenis-card p { font-size: 18px; color: var(--mid); margin-bottom: 14px; }
+  .eg-list { list-style: none; }
+  .eg-list li {
+    font-size: 17px; padding: 7px 0;
+    border-top: 1px solid rgba(0,0,0,.07);
+    display: flex; align-items: baseline; gap: 8px;
+  }
+  .eg-list li .src { color: var(--mid); font-style: italic; }
+  .eg-list li .arr { color: var(--rule); }
+  .eg-list li .tgt { color: var(--ink); font-weight: 600; }
+  .eg-list li .lang { font-size: 13px; color: #999; }
+
+  /* CONTOH SECTION */
+  .contoh-row {
+    display: grid; grid-template-columns: 1fr 40px 1fr; 
+    align-items: center; gap: 0;
+    padding: 14px 0; border-bottom: 1px solid var(--rule);
+  }
+  .contoh-row:last-child { border-bottom: none; }
+  .contoh-src { font-size: 20px; font-style: italic; color: var(--mid); }
+  .contoh-arr { text-align: center; font-size: 22px; color: var(--rule); }
+  .contoh-tgt { font-size: 20px; font-weight: 700; color: var(--ink); }
+  .contoh-note { font-size: 15px; color: #999; margin-top: 3px; }
+
+  /* POLITIK TABLE */
+  .politik-table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+  .politik-table th {
+    background: var(--accent); color: #fff;
+    padding: 13px 16px; text-align: left;
+    font-size: 14px; font-weight: 700;
+    letter-spacing: .06em; text-transform: uppercase;
+  }
+  .politik-table th:first-child { border-radius: 8px 0 0 0; }
+  .politik-table th:last-child { border-radius: 0 8px 0 0; }
+  .politik-table td {
+    padding: 14px 16px; border-bottom: 1px solid var(--rule);
+    font-size: 18px; color: var(--mid); vertical-align: top;
+  }
+  .politik-table tr:last-child td { border-bottom: none; }
+  .politik-table tr:nth-child(even) td { background: #faf9f6; }
+  .politik-table td:first-child { font-style: italic; }
+  .politik-table td:nth-child(2) { font-weight: 700; color: var(--ink); }
+
+  /* NARATIF TIMELINE */
+  .timeline { margin: 24px 0; }
+  .t-item {
+    display: flex; gap: 20px; align-items: flex-start;
+    padding-bottom: 28px; position: relative;
+  }
+  .t-item:not(:last-child)::after {
+    content: ''; position: absolute;
+    left: 19px; top: 40px; bottom: 0;
+    width: 2px; background: var(--rule);
+  }
+  .t-dot {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--accent); color: #fff;
+    font-weight: 700; font-size: 14px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; position: relative; z-index: 1;
+  }
+  .t-body h4 { font-size: 20px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .t-body p { font-size: 18px; color: var(--mid); margin: 0; }
+  .t-tag {
+    display: inline-block; margin-top: 8px;
+    padding: 4px 12px; border-radius: 20px;
+    font-size: 14px; font-weight: 700;
+    background: var(--ok-bg); color: var(--ok);
+    border: 1px solid #a8d8bc;
+  }
+
+  /* INSIGHT BOX */
+  .insight {
+    background: var(--ink); color: #e8e8f0;
+    border-radius: 10px; padding: 24px 28px;
+    margin: 24px 0;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+    font-style: italic; line-height: 1.6;
+  }
+  .insight strong { color: #c8a8dc; font-style: normal; }
+
+  /* SOALAN TUTORIAL */
+  .soalan-box {
+    background: var(--warn-bg);
+    border: 1px solid #e8b090;
+    border-left: 4px solid var(--accent2);
+    border-radius: 0 10px 10px 0;
+    padding: 22px 26px; margin: 20px 0;
+  }
+  .soalan-box .label {
+    font-size: 14px; font-weight: 700;
+    letter-spacing: .1em; text-transform: uppercase;
+    color: var(--accent2); margin-bottom: 10px;
+  }
+  .soalan-box p { font-size: 19px; color: var(--warn); margin: 0; font-style: italic; }
+
+  /* KELEBIHAN CABARAN */
+  .kc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+  .kc-card { border-radius: 10px; padding: 20px 22px; }
+  .kc-card.ok { background: var(--ok-bg); border: 1px solid #a8d8bc; }
+  .kc-card.warn { background: var(--warn-bg); border: 1px solid #e8b090; }
+  .kc-card .head {
+    font-size: 14px; font-weight: 700;
+    letter-spacing: .08em; text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .kc-card.ok .head { color: var(--ok); }
+  .kc-card.warn .head { color: var(--warn); }
+  .kc-list { list-style: none; }
+  .kc-list li { font-size: 17px; color: var(--mid); padding: 5px 0; display: flex; gap: 10px; }
+  .kc-list li::before { flex-shrink: 0; }
+  .kc-card.ok .kc-list li::before { content: '✓'; color: var(--ok); font-weight: 700; }
+  .kc-card.warn .kc-list li::before { content: '✗'; color: var(--accent2); font-weight: 700; }
+
+  /* SLIDE NUMBER */
+  .slide-num {
+    font-size: 13px; font-weight: 700;
+    letter-spacing: .1em; text-transform: uppercase;
+    color: var(--rule); margin-bottom: 6px;
+  }
+
+  /* COVER SLIDE */
+  #cover {
+    background: var(--ink);
+    max-width: 100%; padding: 120px 10%;
+  }
+  #cover .eyebrow { color: #a0a0c0; }
+  #cover h1 { color: #fff; font-size: clamp(2.4rem, 6vw, 4.2rem); }
+  #cover .sub {
+    font-size: 18px; color: #8080a0; margin-top: 16px;
+    font-weight: 400;
+  }
+  #cover .rule { border-color: #333355; margin: 32px 0; }
+  #cover .meta { display: flex; gap: 28px; flex-wrap: wrap; }
+  #cover .meta span { font-size: 14px; color: #6060a0; font-weight: 500; }
+  #cover .accent-line {
+    width: 60px; height: 4px;
+    background: var(--accent);
+    border-radius: 2px; margin-bottom: 20px;
+  }
+
+  /* OBJEKTIF */
+  .obj-list { list-style: none; counter-reset: obj; }
+  .obj-list li {
+    counter-increment: obj;
+    display: flex; gap: 18px; align-items: flex-start;
+    padding: 16px 0; border-bottom: 1px solid var(--rule);
+    font-size: 17px; color: var(--mid);
+  }
+  .obj-list li:last-child { border-bottom: none; }
+  .obj-list li::before {
+    content: counter(obj, decimal-leading-zero);
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 700;
+    color: var(--accent); flex-shrink: 0; line-height: 1.2;
+  }
+
+  @media (max-width: 640px) {
+    .slide { padding: 90px 22px 50px; }
+    .jenis-grid, .kc-grid { grid-template-columns: 1fr; }
+    .contoh-row { grid-template-columns: 1fr 30px 1fr; }
+    #cover { padding: 100px 6%; }
+  }
+</style>
+</head>
+<body>
+
+
+
+<!-- SLIDE 1: COVER -->
+<section class="slide" id="cover">
+  <div class="accent-line"></div>
+  <div class="eyebrow">HBT 301 · Perkamusan dan Peristilahan</div>
+  <h1>Pinjam Terjemah<br><em style="color:#a080c0;font-style:normal">dan Penterjemahan</em></h1>
+  <p class="sub">Calque — meminjam konsep, menterjemah bentuk</p>
+</section>
+
+<!-- SLIDE 2: OBJEKTIF -->
+<section class="slide" id="objektif">
+  <div class="slide-num">Slaid 02</div>
+  <div class="eyebrow">Objektif Kuliah</div>
+  <h2>Apa yang akan kita pelajari?</h2>
+  <ol class="obj-list">
+    <li>Memahami definisi dan konsep pinjam terjemah (<em>calque</em>) daripada pelbagai perspektif sarjana</li>
+    <li>Membezakan jenis-jenis calque — leksikal dan struktural</li>
+    <li>Meneliti contoh calque dalam peristilahan Bahasa Melayu</li>
+    <li>Menganalisis hubungan calque dengan proses penterjemahan melalui konteks sebenar</li>
+  </ol>
+</section>
+
+<!-- SLIDE 3: DEFINISI PEMINJAMAN -->
+<section class="slide" id="definisi">
+  <div class="slide-num">Slaid 03</div>
+  <div class="eyebrow">Asas — Definisi Peminjaman</div>
+  <h2>Apa itu peminjaman?</h2>
+  <div class="def-grid">
+    <div class="def-card">
+      <div class="who">Harimurti (1983)</div>
+      <p>Pemasukan unsur fonologi, gramatikal, atau leksikal dalam bahasa atau dialek lain kerana kontak atau peniruan.</p>
+    </div>
+    <div class="def-card">
+      <div class="who">Heah (1989)</div>
+      <p>Proses pengambilan dan penggunaan unsur-unsur daripada satu bahasa yang lain dalam konteks yang lain.</p>
+    </div>
+    <div class="def-card">
+      <div class="who">Haugen (1950)</div>
+      <p><em>"The attempted reproduction in one language of patterns previously found in another."</em></p>
+    </div>
+  </div>
+  <p style="margin-top:8px;font-size:15px;">Ketiga-tiga definisi ini membina <strong>kontinum peminjaman</strong> — dari menyerap bunyi hingga menyerap konsep.</p>
+</section>
+
+<!-- SLIDE 4: CALQUE vs LOANWORD -->
+<section class="slide" id="calque-vs">
+  <div class="slide-num">Slaid 04</div>
+  <div class="eyebrow">Pinjam Terjemah — Definisi</div>
+  <h2>Calque bukan loanword</h2>
+
+  <div class="paradox">
+    "Calque is a loanword, while loanword is a calque."
+    <cite>— Paradoks linguistik</cite>
+  </div>
+
+  <table class="compare">
+    <thead>
+      <tr>
+        <th>Aspek</th>
+        <th>Loanword (Kata Pinjam)</th>
+        <th>Calque (Pinjam Terjemah)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Yang dipinjam</strong></td>
+        <td>Bentuk / bunyi</td>
+        <td>Konsep / makna</td>
+      </tr>
+      <tr>
+        <td><strong>Proses</strong></td>
+        <td>Ambil terus dari bahasa sumber</td>
+        <td>Terjemah setiap unsur secara literal</td>
+      </tr>
+      <tr>
+        <td><strong>Contoh</strong></td>
+        <td><em>influenza</em> → influenza</td>
+        <td><em>skyscraper</em> → pencakar langit</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>Menurut Vinay &amp; Darbelnet (1995) — calque ialah <strong>sejenis peminjaman khas</strong>, iaitu bahasa meminjam ekspresi dari bahasa lain tetapi menterjemah setiap elemennya secara literal.</p>
+</section>
+
+<!-- SLIDE 5: JENIS CALQUE -->
+<section class="slide" id="jenis">
+  <div class="slide-num">Slaid 05</div>
+  <div class="eyebrow">Jenis-Jenis Calque — Vinay &amp; Darbelnet (1995)</div>
+  <h2>Calque leksikal dan struktural</h2>
+
+  <div class="jenis-grid">
+    <div class="jenis-card leksikal">
+      <div class="tag">A — Calque Leksikal</div>
+      <h4>Setiap morfem diterjemah</h4>
+      <p>Terjemahan langsung setiap unsur perkataan atau frasa dari bahasa sumber.</p>
+      <ul class="eg-list">
+        <li><span class="src">Biergarten</span><span class="arr">→</span><span class="tgt">beer garden</span><span class="lang">(German→BI)</span></li>
+        <li><span class="src">Standpunkt</span><span class="arr">→</span><span class="tgt">standpoint</span><span class="lang">(German→BI)</span></li>
+        <li><span class="src">Advocatus Diaboli</span><span class="arr">→</span><span class="tgt">devil's advocate</span><span class="lang">(Latin→BI)</span></li>
+        <li><span class="src">skyscraper</span><span class="arr">→</span><span class="tgt">pencakar langit</span><span class="lang">(BI→BM)</span></li>
+      </ul>
+    </div>
+    <div class="jenis-card struktural">
+      <div class="tag">B — Calque Struktural</div>
+      <h4>Struktur tatabahasa dipindah</h4>
+      <p>Struktur ayat atau frasa dari bahasa sumber ditiru dalam bahasa sasaran.</p>
+      <ul class="eg-list">
+        <li><span class="src">ça va sans dire</span><span class="arr">→</span><span class="tgt">it goes without saying</span><span class="lang">(Fr→BI)</span></li>
+        <li><span class="src">marché aux puces</span><span class="arr">→</span><span class="tgt">flea market</span><span class="lang">(Fr→BI)</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 6: CONTOH BM -->
+<section class="slide" id="contoh">
+  <div class="slide-num">Slaid 06</div>
+  <div class="eyebrow">Contoh dalam Bahasa Melayu</div>
+  <h2>Calque dalam peristilahan BM</h2>
+  <p>Digunakan secara meluas dalam bidang ICT, sains, dan ekonomi oleh DBP.</p>
+
+  <div class="contoh-row">
+    <div class="contoh-src">cloud computing</div>
+    <div class="contoh-arr">→</div>
+    <div><div class="contoh-tgt">pengkomputeran awan</div><div class="contoh-note">ICT — setiap morfem diterjemah</div></div>
+  </div>
+  <div class="contoh-row">
+    <div class="contoh-src">greenhouse effect</div>
+    <div class="contoh-arr">→</div>
+    <div><div class="contoh-tgt">kesan rumah hijau</div><div class="contoh-note">Sains — terjemahan literal</div></div>
+  </div>
+  <div class="contoh-row">
+    <div class="contoh-src">digital literacy</div>
+    <div class="contoh-arr">→</div>
+    <div><div class="contoh-tgt">celik digital</div><div class="contoh-note">Pendidikan — adaptasi konsep</div></div>
+  </div>
+  <div class="contoh-row">
+    <div class="contoh-src">web browser</div>
+    <div class="contoh-arr">→</div>
+    <div><div class="contoh-tgt">pelayar web</div><div class="contoh-note">ICT — sebahagian diterjemah</div></div>
+  </div>
+  <div class="contoh-row">
+    <div class="contoh-src">travel bubble</div>
+    <div class="contoh-arr">→</div>
+    <div><div class="contoh-tgt">gelembung perjalanan</div><div class="contoh-note">COVID-19 — keperluan segera</div></div>
+  </div>
+</section>
+
+<!-- SLIDE 7: HUBUNGAN DENGAN PENTERJEMAHAN -->
+<section class="slide" id="hubungan">
+  <div class="slide-num">Slaid 07</div>
+  <div class="eyebrow">Hubungan dengan Penterjemahan</div>
+  <h2>Mengapa calque berlaku dalam terjemahan?</h2>
+
+  <p class="lead">Vinay &amp; Darbelnet (1995) — penterjemah menghadapi <strong>lacuna</strong> (kekosongan leksikal) dalam bahasa sasaran.</p>
+
+  <p><strong>Lacuna</strong> berlaku apabila konsep wujud dalam bahasa sumber tetapi tiada padanan langsung dalam bahasa sasaran. Calque menjadi penyelesaian — mengisi lacuna tanpa meminjam bentuk asing sepenuhnya.</p>
+
+  <hr class="rule">
+
+  <div class="eyebrow" style="margin-top:0">Kes Nyata — Politik Malaysia</div>
+  <h3>Calque yang lahir atas keperluan semasa</h3>
+
+  <div class="timeline">
+    <div class="t-item">
+      <div class="t-dot">1</div>
+      <div class="t-body">
+        <h4>PRU-14, 2018 — Lacuna muncul</h4>
+        <p>Buat pertama kali dalam sejarah Malaysia, tiada parti menang majoriti mutlak. Konsep <em>hung parliament</em> — yang selama ini hanya wujud dalam teks akademik dan berita Westminster — tiba-tiba relevan.</p>
+        <span class="t-tag">Kekosongan istilah yang belum pernah muncul dalam khalayak awam</span>
+      </div>
+    </div>
+    <div class="t-item">
+      <div class="t-dot">2</div>
+      <div class="t-body">
+        <h4>Respons segera — <em>parlimen tergantung</em></h4>
+        <p>Wartawan dan masyarakat — bukan DBP — yang mencipta padanan ini. <em>Hung</em> → tergantung. <em>Parliament</em> → parlimen (kekal sebagai kata pinjam). Istilah ini tersebar luas dalam masa yang singkat.</p>
+        <span class="t-tag">Rakyat yang mencipta, bukan badan bahasa</span>
+      </div>
+    </div>
+    <div class="t-item">
+      <div class="t-dot">3</div>
+      <div class="t-body">
+        <h4>Selepas PRU-14 — <em>katak politik</em></h4>
+        <p>Parti mula membeli ahli parlimen lawan. <em>Political frog</em> muncul — metafora katak yang melompat merentasi parti. BM menyerap calque ini dengan mudah kerana imej "melompat" itu tepat dan mudah difahami rakyat.</p>
+        <span class="t-tag">Sebati dalam perbualan harian rakyat Malaysia</span>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:8px;">Fenomena calque dalam wacana politik BM</h3>
+  <table class="politik-table">
+    <thead>
+      <tr>
+        <th>Istilah BI</th>
+        <th>Istilah BM</th>
+        <th>Persoalan kritis</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>hung parliament</td>
+        <td>parlimen tergantung</td>
+        <td>Konsep Westminster — relevan dalam konteks Malaysia?</td>
+      </tr>
+      <tr>
+        <td>political frog</td>
+        <td>katak politik</td>
+        <td>Metafora haiwan — kekal resonansnya dalam BM?</td>
+      </tr>
+      <tr>
+        <td>fence sitter</td>
+        <td>duduk atas pagar</td>
+        <td>Terasa janggal atau semula jadi dalam BM?</td>
+      </tr>
+      <tr>
+        <td>backdoor government</td>
+        <td>kerajaan pintu belakang</td>
+        <td>Ideologi asing turut dipinjam bersama istilah?</td>
+      </tr>
+      <tr>
+        <td>political puppet</td>
+        <td>boneka politik</td>
+        <td>Imej berbeza antara dua budaya?</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="insight">
+    Calque paling berkesan bukan yang dirancang oleh badan bahasa — tetapi yang lahir <strong>daripada keperluan rakyat pada saat-saat tertentu</strong> dan terus sebati dalam pertuturan seharian.
+  </div>
+</section>
+
+<!-- SLIDE 8: HAD PINJAM TERJEMAH -->
+<section class="slide" id="had">
+  <div class="slide-num">Slaid 08</div>
+  <div class="eyebrow">Had Pinjam Terjemah</div>
+  <h2>Bila calque gagal atau tidak sesuai?</h2>
+
+  <div class="kc-grid">
+    <div class="kc-card ok">
+      <div class="head">✓ Kelebihan</div>
+      <ul class="kc-list">
+        <li>Mesra pengguna — konsep difahami dalam bahasa sendiri</li>
+        <li>Sesuai untuk bidang profesional dan akademik</li>
+        <li>Mengisi lacuna tanpa meminjam bentuk asing</li>
+        <li>Dapat diserap organik oleh masyarakat</li>
+      </ul>
+    </div>
+    <div class="kc-card warn">
+      <div class="head">✗ Cabaran</div>
+      <ul class="kc-list">
+        <li>Berisiko gagal membawa nilai budaya atau konotasi bahasa asal</li>
+        <li>Terlalu literal — hasilnya janggal (<em>awkward calque</em>)</li>
+        <li>Metafora asing mungkin tidak beresonan dalam budaya sasaran</li>
+        <li>Ideologi bahasa sumber turut dipinjam tanpa sedar</li>
+      </ul>
+    </div>
+  </div>
+
+  <hr class="rule">
+
+  <h3>Kes tebuk atap — calque vs. ciptaan tempatan</h3>
+  <table class="compare">
+    <thead>
+      <tr><th>Istilah</th><th>Asal</th><th>Konotasi</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>kerajaan pintu belakang</strong></td>
+        <td>Calque dari <em>backdoor government</em></td>
+        <td>Neutral — deskriptif</td>
+      </tr>
+      <tr>
+        <td><strong>tebuk atap</strong></td>
+        <td>Metafora tempatan BM — bukan calque</td>
+        <td>Lebih kuat — mencela, emotif</td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="font-size:15px;">Masyarakat mencipta <em>tebuk atap</em> walaupun calque <em>kerajaan pintu belakang</em> sudah ada — menunjukkan calque kadang tidak cukup kuat untuk luahkan sentimen sebenar.</p>
+</section>
+
+<!-- SLIDE 9: SOALAN TUTORIAL -->
+<section class="slide" id="tutorial">
+  <div class="slide-num">Slaid 09</div>
+  <div class="eyebrow">Aktiviti Tutorial</div>
+  <h2>Soalan reflektif</h2>
+
+  <div class="soalan-box">
+    <div class="label">Renungkan ini</div>
+    <p>Apabila Bahasa Melayu menerima metafora politik Bahasa Inggeris melalui pinjam terjemah — seperti <em>katak politik</em>, <em>parlimen tergantung</em>, dan <em>kerajaan pintu belakang</em> — apakah yang sebenarnya berlaku?</p>
+  </div>
+
+  <div class="soalan-box" style="margin-top:16px;">
+    <div class="label">Adakah ini tanda...</div>
+    <p>...bahasa yang <strong>matang dan adaptif</strong> — mampu menyerap konsep asing dan menjadikannya milik sendiri? Atau tanda bahasa yang <strong>tidak berkeyakinan</strong> untuk mencipta metaforanya sendiri bagi menggambarkan realiti politiknya?</p>
+  </div>
+
+  <div class="soalan-box" style="margin-top:16px;border-left-color: #7b2d8b;">
+    <div class="label" style="color:#7b2d8b;">Fikirkan juga</div>
+    <p>Mengapa rakyat Malaysia mencipta <em>tebuk atap</em> walaupun calque <em>kerajaan pintu belakang</em> sudah wujud? Apakah yang tidak mampu dipenuhi oleh pinjam terjemah dalam situasi itu?</p>
+  </div>
+
+  <hr class="rule">
+
+  <h3>Rujukan</h3>
+  <ul style="list-style:none;font-size:14px;color:var(--mid);line-height:2;">
+    <li>Vinay, J. P., &amp; Darbelnet, J. (1995). <em>Comparative Stylistics of French and English.</em> John Benjamins.</li>
+    <li>Harimurti, Kridalaksana. (1983). <em>Kamus Linguistik.</em> Jakarta: Penerbit Gramedia.</li>
+    <li>Heah, C. L. H. (1989). <em>The Influence of English on the Lexical Expansion of Bahasa Malaysia.</em> DBP.</li>
+    <li>Haugen, E. (1950). The Analysis of Linguistic Borrowing. <em>Language, 26</em>(2), 210–231.</li>
+  </ul>
+</section>
+
+
+</body>
+</html>
